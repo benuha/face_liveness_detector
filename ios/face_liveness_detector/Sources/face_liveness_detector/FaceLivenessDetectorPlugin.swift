@@ -11,6 +11,13 @@ public class FaceLivenessDetectorPlugin: NSObject, FlutterPlugin {
         let factory = FaceLivenessViewFactory(messenger: registrar.messenger(), handler: handler)
         registrar.register(factory, withId: "face_liveness_view")
         
+        do {
+            try Amplify.add(plugin: AWSCognitoAuthPlugin())
+            try Amplify.configure()
+        } catch {
+            print("Unable to configure Amplify \(error)")
+        }
+
         print("FaceLivenessDetectorPlugin initialized with custom credentials provider")
     }
 
